@@ -57,5 +57,13 @@ int main()
         std::cout << v5[i] << ' ';
     std::cout << std::endl;
 
+    // 7. списком инициализации
+    v5.push_back({4.5, 5.5, 6.5});
+    std::cout << "v5 after push_back({4.5, 5.5, 6.5}): ";
+    for (int i = 0; i < v5.size(); ++i)
+        std::cout << v5[i] << ' ';
+    std::cout << std::endl;
+
+
     return 0;
 }

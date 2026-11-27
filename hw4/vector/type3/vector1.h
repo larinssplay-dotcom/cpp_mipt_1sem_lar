@@ -48,6 +48,7 @@ public:
     void reserve(int newalloc);
     void resize(int newsize, T def = T());
     void push_back(const T& d);
+    void push_back(std::initializer_list<T> lst);
 };
 
 // Реализация
@@ -90,7 +91,7 @@ vector<T,A>& vector<T,A>::operator=(const vector& a)
     if (this == &a)
         return *this;
 
-    T* p = alloc.allocate(a.sz);
+    T* p = alloc.allocate(a.space);
     std::uninitialized_copy(a.elem, a.elem + a.sz, p);
 
     for (int i = 0; i < sz; ++i)
@@ -99,7 +100,7 @@ vector<T,A>& vector<T,A>::operator=(const vector& a)
 
     elem = p;
     sz = a.sz;
-    space = a.sz;
+    space = a.space;
     return *this;
 }
 
@@ -223,5 +224,15 @@ void vector<T,A>::push_back(const T& d)
     alloc.construct(&elem[sz], d);         // копируем d в конец
     ++sz;
 }
+
+template<typename T, typename A>
+void vector<T,A>::push_back(std::initializer_list<T> lst)
+{
+    int new_sz = sz + lst.size();
+    reserve(new_sz);
+    std::uninitialized_copy(lst.begin(), lst.end(), elem + sz);
+    sz = new_sz;
+}
+
 
 #endif
